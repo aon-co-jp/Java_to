@@ -10,7 +10,7 @@
 ## 最優先機能 / Top-priority feature: 組み合わせを選べる変換 (`pl2pl web --backend ...`) (2026-11-19, 10 languages)
 
 ```
-pl2pl web <dir> --backend <rust-axum|rust-poem|fastapi|mfastapi|rpoem|rporea>
+pl2pl web <dir> --backend <rust-axum|rust-poem|fastapi|rfastapi|rpoem|rporea>
                 [--frontend bootstrap-ts|rust-wasm|none] [--db none|mysql|mariadb|postgres|sqlite] --out <dir>
 ```
 COBOL は変換器で、C / C++ / Fortran は「そのままビルドして呼ぶ橋渡し」(`legacy/build.sh`)で、選んだ組み合わせのアプリの骨組みになります。Axum 版は実際に起動して呼び出しの成功を確認済みです(COBOL と C/C++)。RPoem / RPoRea は Bootstrap・TypeScript なし(Rust→WASM)。
@@ -40,11 +40,11 @@ Em palavras simples: leva programas antigos (COBOL, C, C++, Fortran) para a web 
 
 ## 現状と完成予定 (2026-11-20) / Status and plan
 ### 日本語
-**現状(確認済み)**: Java(Spring/JAX-RS/Micronaut/Servlet/Spark)のルート抽出と、FastAPI/MFastAPI の本体翻訳(if/for/while/try、switch 文と switch 式〈矢印形〉、コレクション)、Poem/RPoem の骨組み。単体試験 17 件。移せないものは TODO(Java_to) として明示。
+**現状(確認済み)**: Java(Spring/JAX-RS/Micronaut/Servlet/Spark)のルート抽出と、FastAPI/RFastAPI の本体翻訳(if/for/while/try、switch 文と switch 式〈矢印形〉、コレクション)、Poem/RPoem の骨組み。単体試験 17 件。移せないものは TODO(Java_to) として明示。
 **完成予定(未了・この順で確認なしに進める)**: ①ブロック本体のラムダ・メソッド参照・Stream API ②匿名クラス ③yield を含む switch 式・フォールスルー ④Rust 側の本体翻訳(現在は単純な return のみ) ⑤Spring PetClinic 等の実プロジェクトでの変換と実行確認 ⑥Struts/JSF の画面系・Kotlin/Scala ⑦pl2pl との共通 IR 化。
 **約束**: 実機で確かめてから「できた」と書く/未対応は黙って落とさず明示する/秘密は書かない/新しい REST は作らない(Connect のみ)。
 ### English
-**Current state (verified)**: Extracts routes from Java (Spring, JAX-RS, Micronaut, Servlet, Spark) and translates bodies for FastAPI/MFastAPI (if/for/while/try, switch statements and arrow-form switch expressions, collections), with Poem/RPoem scaffolds. 17 unit tests. Anything not translatable is flagged as TODO(Java_to).
+**Current state (verified)**: Extracts routes from Java (Spring, JAX-RS, Micronaut, Servlet, Spark) and translates bodies for FastAPI/RFastAPI (if/for/while/try, switch statements and arrow-form switch expressions, collections), with Poem/RPoem scaffolds. 17 unit tests. Anything not translatable is flagged as TODO(Java_to).
 **Planned (open, continued automatically in this order)**: (1) block-bodied lambdas, method references and the Stream API, (2) anonymous classes, (3) switch expressions with yield and fall-through, (4) body translation on the Rust side (only simple return today), (5) converting and running real projects such as Spring PetClinic, (6) Struts/JSF screens, Kotlin/Scala, (7) a shared IR with pl2pl.
 **Rules**: say "done" only after checking on a real system; never drop unsupported items silently, always flag them; keep secrets out; no new REST (Connect only).
 
@@ -58,7 +58,7 @@ Em palavras simples: leva programas antigos (COBOL, C, C++, Fortran) para a web 
 ### 简体中文 — 现状与计划 (2026-11-20)
 *以下为 AI 翻译,并已由 AI 按母语水平审校;尚未经人类母语者校对。*
 
-**现状(已验证)**: 自动识别 Java 框架(Spring、JAX-RS、Micronaut、Servlet、Spark),把路由和方法体转换为 FastAPI / MFastAPI 的 Python,并生成 Poem / RPoem 的 Rust 骨架。支持 if / for / while / try、switch 语句与箭头式 switch 表达式、集合。无法转换的部分标为 TODO(Java_to)并保留原 Java 注释。单元测试 17 项通过。
+**现状(已验证)**: 自动识别 Java 框架(Spring、JAX-RS、Micronaut、Servlet、Spark),把路由和方法体转换为 FastAPI / RFastAPI 的 Python,并生成 Poem / RPoem 的 Rust 骨架。支持 if / for / while / try、switch 语句与箭头式 switch 表达式、集合。无法转换的部分标为 TODO(Java_to)并保留原 Java 注释。单元测试 17 项通过。
 
 **计划(未完成,按此顺序自动推进)**: 带代码块的 lambda、方法引用、Stream API、匿名类、Rust 侧的方法体翻译(目前仅简单 return),以及在 Spring PetClinic 等真实项目上的完整验证。
 
@@ -67,7 +67,7 @@ Em palavras simples: leva programas antigos (COBOL, C, C++, Fortran) para a web 
 ### 繁體中文(台灣) — 現況與計畫 (2026-11-20)
 *以下為 AI 翻譯,並已由 AI 以母語水準審校;尚未經人類母語者校對。*
 
-**現況(已驗證)**: 自動辨識 Java 框架(Spring、JAX-RS、Micronaut、Servlet、Spark),將路由與方法本體轉換為 FastAPI / MFastAPI 的 Python,並產生 Poem / RPoem 的 Rust 骨架。支援 if / for / while / try、switch 陳述式與箭頭式 switch 運算式、集合。無法轉換的部分標為 TODO(Java_to)並保留原 Java 註解。單元測試 17 項通過。
+**現況(已驗證)**: 自動辨識 Java 框架(Spring、JAX-RS、Micronaut、Servlet、Spark),將路由與方法本體轉換為 FastAPI / RFastAPI 的 Python,並產生 Poem / RPoem 的 Rust 骨架。支援 if / for / while / try、switch 陳述式與箭頭式 switch 運算式、集合。無法轉換的部分標為 TODO(Java_to)並保留原 Java 註解。單元測試 17 項通過。
 
 **計畫(未完成,依此順序自動推進)**: 含區塊的 lambda、方法參照、Stream API、匿名類別、Rust 端的方法本體翻譯(目前僅簡單 return),以及在 Spring PetClinic 等真實專案上的完整驗證。
 
@@ -76,7 +76,7 @@ Em palavras simples: leva programas antigos (COBOL, C, C++, Fortran) para a web 
 ### 한국어 — 현황과 계획 (2026-11-20)
 *아래는 AI가 번역하고 AI가 원어민 수준으로 검수한 것이며, 사람 원어민의 검수는 아직 받지 않았습니다.*
 
-**현황(검증 완료)**: Java 프레임워크(Spring, JAX-RS, Micronaut, Servlet, Spark)를 자동 판별하여 라우트와 메서드 본문을 FastAPI / MFastAPI의 Python으로, 뼈대를 Poem / RPoem의 Rust로 변환합니다. if / for / while / try, switch 문과 화살표형 switch 식, 컬렉션을 지원합니다. 변환할 수 없는 부분은 TODO(Java_to)로 표시하고 원래 Java를 주석으로 남깁니다. 단위 테스트 17건 통과.
+**현황(검증 완료)**: Java 프레임워크(Spring, JAX-RS, Micronaut, Servlet, Spark)를 자동 판별하여 라우트와 메서드 본문을 FastAPI / RFastAPI의 Python으로, 뼈대를 Poem / RPoem의 Rust로 변환합니다. if / for / while / try, switch 문과 화살표형 switch 식, 컬렉션을 지원합니다. 변환할 수 없는 부분은 TODO(Java_to)로 표시하고 원래 Java를 주석으로 남깁니다. 단위 테스트 17건 통과.
 
 **계획(미완료, 이 순서대로 자동 진행)**: 블록 본문 람다, 메서드 참조, Stream API, 익명 클래스, Rust 쪽 메서드 본문 변환(현재는 단순 return만), 그리고 Spring PetClinic 같은 실제 프로젝트에서의 전체 검증.
 
@@ -85,7 +85,7 @@ Em palavras simples: leva programas antigos (COBOL, C, C++, Fortran) para a web 
 ### Deutsch — Stand und Plan (2026-11-20)
 *Die folgenden Texte wurden von einer KI übersetzt und von einer KI auf muttersprachliche Natürlichkeit geprüft; eine Prüfung durch menschliche Muttersprachler steht noch aus.*
 
-**Aktueller Stand (geprüft)**: Erkennt das Java-Framework (Spring, JAX-RS, Micronaut, Servlet, Spark) automatisch und wandelt Routen und Methodenrümpfe in FastAPI-/MFastAPI-Python um; für Poem / RPoem entsteht ein Rust-Gerüst. Unterstützt if / for / while / try, switch-Anweisungen und switch-Ausdrücke in Pfeilform, Collections. Nicht Übersetzbares wird als TODO(Java_to) markiert, das Java-Original bleibt als Kommentar. 17 Unit-Tests bestehen.
+**Aktueller Stand (geprüft)**: Erkennt das Java-Framework (Spring, JAX-RS, Micronaut, Servlet, Spark) automatisch und wandelt Routen und Methodenrümpfe in FastAPI-/RFastAPI-Python um; für Poem / RPoem entsteht ein Rust-Gerüst. Unterstützt if / for / while / try, switch-Anweisungen und switch-Ausdrücke in Pfeilform, Collections. Nicht Übersetzbares wird als TODO(Java_to) markiert, das Java-Original bleibt als Kommentar. 17 Unit-Tests bestehen.
 
 **Geplant (offen, wird in dieser Reihenfolge automatisch fortgesetzt)**: Lambdas mit Block, Methodenreferenzen, Stream-API, anonyme Klassen, Methodenrümpfe auf der Rust-Seite (bisher nur einfaches return) sowie ein vollständiger Durchlauf mit echten Projekten wie Spring PetClinic.
 
@@ -94,7 +94,7 @@ Regeln: „Fertig“ erst nach Prüfung auf einem echten System; Nicht-Unterstü
 ### Français — État et plan (2026-11-20)
 *Les textes suivants ont été traduits par une IA et relus par une IA pour leur naturel ; ils n'ont pas encore été relus par des locuteurs natifs humains.*
 
-**État actuel (vérifié)**: Détecte automatiquement le framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) et convertit routes et corps de méthodes vers du Python FastAPI / MFastAPI, avec un squelette Rust pour Poem / RPoem. Prend en charge if / for / while / try, instructions switch et expressions switch en flèche, collections. Ce qui ne peut pas être converti est signalé par TODO(Java_to), le Java d'origine restant en commentaire. 17 tests unitaires réussis.
+**État actuel (vérifié)**: Détecte automatiquement le framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) et convertit routes et corps de méthodes vers du Python FastAPI / RFastAPI, avec un squelette Rust pour Poem / RPoem. Prend en charge if / for / while / try, instructions switch et expressions switch en flèche, collections. Ce qui ne peut pas être converti est signalé par TODO(Java_to), le Java d'origine restant en commentaire. 17 tests unitaires réussis.
 
 **Prévu (ouvert, poursuivi automatiquement dans cet ordre)**: Lambdas à corps de bloc, références de méthode, API Stream, classes anonymes, corps côté Rust (seulement return simple aujourd'hui) et un essai complet sur de vrais projets comme Spring PetClinic.
 
@@ -103,7 +103,7 @@ Règles : n'écrire « terminé » qu'après vérification sur un système réel
 ### Español — Estado y plan (2026-11-20)
 *Los textos siguientes fueron traducidos por una IA y revisados por una IA en cuanto a naturalidad; aún no los ha revisado un hablante nativo humano.*
 
-**Estado actual (verificado)**: Detecta automáticamente el framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) y convierte rutas y cuerpos de métodos a Python de FastAPI / MFastAPI, con un esqueleto Rust para Poem / RPoem. Admite if / for / while / try, sentencias switch y expresiones switch en flecha, colecciones. Lo que no se puede convertir se marca con TODO(Java_to) y el Java original queda como comentario. 17 pruebas unitarias correctas.
+**Estado actual (verificado)**: Detecta automáticamente el framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) y convierte rutas y cuerpos de métodos a Python de FastAPI / RFastAPI, con un esqueleto Rust para Poem / RPoem. Admite if / for / while / try, sentencias switch y expresiones switch en flecha, colecciones. Lo que no se puede convertir se marca con TODO(Java_to) y el Java original queda como comentario. 17 pruebas unitarias correctas.
 
 **Previsto (pendiente, se continúa automáticamente en este orden)**: Lambdas con cuerpo de bloque, referencias a métodos, API Stream, clases anónimas, cuerpos en Rust (hoy solo return simple) y una prueba completa con proyectos reales como Spring PetClinic.
 
@@ -112,7 +112,7 @@ Reglas: decir «terminado» solo tras comprobarlo en un sistema real; nunca desc
 ### Português (BR) — Estado e plano (2026-11-20)
 *Os textos a seguir foram traduzidos por uma IA e revisados por uma IA quanto à naturalidade; ainda não foram revisados por falantes nativos humanos.*
 
-**Estado atual (verificado)**: Detecta automaticamente o framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) e converte rotas e corpos de métodos para Python de FastAPI / MFastAPI, com um esqueleto Rust para Poem / RPoem. Suporta if / for / while / try, instruções switch e expressões switch em seta, coleções. O que não pode ser convertido é marcado TODO(Java_to), com o Java original mantido como comentário. 17 testes unitários passam.
+**Estado atual (verificado)**: Detecta automaticamente o framework Java (Spring, JAX-RS, Micronaut, Servlet, Spark) e converte rotas e corpos de métodos para Python de FastAPI / RFastAPI, com um esqueleto Rust para Poem / RPoem. Suporta if / for / while / try, instruções switch e expressões switch em seta, coleções. O que não pode ser convertido é marcado TODO(Java_to), com o Java original mantido como comentário. 17 testes unitários passam.
 
 **Planejado (em aberto, seguido automaticamente nesta ordem)**: Lambdas com corpo em bloco, referências a métodos, API Stream, classes anônimas, corpos no lado Rust (hoje só return simples) e um teste completo com projetos reais como o Spring PetClinic.
 
@@ -121,7 +121,7 @@ Regras: só dizer «concluído» depois de verificar em um sistema real; nunca d
 ### Русский — Состояние и план (2026-11-20)
 *Следующие тексты переведены ИИ и проверены ИИ на естественность звучания; носители языка — люди — их пока не проверяли.*
 
-**Текущее состояние (проверено)**: Автоматически определяет Java-фреймворк (Spring, JAX-RS, Micronaut, Servlet, Spark) и преобразует маршруты и тела методов в Python для FastAPI / MFastAPI, а также создаёт каркас на Rust для Poem / RPoem. Поддерживает if / for / while / try, операторы switch и switch-выражения со стрелкой, коллекции. Непереводимое помечается TODO(Java_to), исходный Java остаётся в комментарии. 17 модульных тестов проходят.
+**Текущее состояние (проверено)**: Автоматически определяет Java-фреймворк (Spring, JAX-RS, Micronaut, Servlet, Spark) и преобразует маршруты и тела методов в Python для FastAPI / RFastAPI, а также создаёт каркас на Rust для Poem / RPoem. Поддерживает if / for / while / try, операторы switch и switch-выражения со стрелкой, коллекции. Непереводимое помечается TODO(Java_to), исходный Java остаётся в комментарии. 17 модульных тестов проходят.
 
 **Планируется (не завершено, продолжается автоматически в таком порядке)**: Лямбда-выражения с блочным телом, ссылки на методы, Stream API, анонимные классы, тела методов на стороне Rust (пока только простой return) и полная проверка на реальных проектах вроде Spring PetClinic.
 
@@ -135,7 +135,7 @@ Regras: só dizer «concluído» depois de verificar em um sistema real; nunca d
 
 *النص التالي ترجمه الذكاء الاصطناعي وراجعه الذكاء الاصطناعي من حيث سلامة اللغة، ولم يراجعه بعدُ متحدث أصلي من البشر.*
 
-**الحالة الحالية (تم التحقق منها)**: يكتشف إطار عمل Java (Spring وJAX-RS وMicronaut وServlet وSpark) تلقائيًا، ويحوّل المسارات وأجسام الدوال إلى Python لـ FastAPI / MFastAPI، ويولّد هيكل Rust لـ Poem / RPoem. يدعم if / for / while / try وعبارات switch وتعبيرات switch ذات السهم والمجموعات. يُوسَم ما تتعذّر ترجمته بـ TODO(Java_to) مع إبقاء Java الأصلي تعليقًا. نجح 17 اختبارًا من اختبارات الوحدة.
+**الحالة الحالية (تم التحقق منها)**: يكتشف إطار عمل Java (Spring وJAX-RS وMicronaut وServlet وSpark) تلقائيًا، ويحوّل المسارات وأجسام الدوال إلى Python لـ FastAPI / RFastAPI، ويولّد هيكل Rust لـ Poem / RPoem. يدعم if / for / while / try وعبارات switch وتعبيرات switch ذات السهم والمجموعات. يُوسَم ما تتعذّر ترجمته بـ TODO(Java_to) مع إبقاء Java الأصلي تعليقًا. نجح 17 اختبارًا من اختبارات الوحدة.
 
 **المخطَّط له (غير مكتمل، يُتابَع تلقائيًا بهذا الترتيب)**: تعابير lambda التي لها جسم من كتلة شيفرة، والإشارات إلى الدوال، وواجهة Stream، والأصناف المجهولة، وأجسام الدوال في جانب Rust (حاليًا return البسيط فقط)، وتجربة كاملة على مشاريع حقيقية مثل Spring PetClinic.
 
@@ -149,7 +149,7 @@ Regras: só dizer «concluído» depois de verificar em um sistema real; nunca d
 
 *متن زیر را هوش مصنوعی ترجمه و از نظر روانی زبان بازبینی کرده است؛ هنوز هیچ فارسی‌زبانِ بومیِ انسانی آن را بررسی نکرده است.*
 
-**وضعیت کنونی (بررسی‌شده)**: چارچوب جاوا (Spring، JAX-RS، Micronaut، Servlet، Spark) را خودکار تشخیص می‌دهد، مسیرها و بدنهٔ متدها را به Python برای FastAPI / MFastAPI تبدیل می‌کند و اسکلت Rust برای Poem / RPoem می‌سازد. از if / for / while / try، دستور switch و عبارت switch با فلش و مجموعه‌ها (collections) پشتیبانی می‌کند. بخش‌های غیرقابل‌ترجمه با TODO(Java_to) علامت می‌خورند و جاوای اصلی به‌صورت توضیح (کامنت) باقی می‌ماند. ۱۷ آزمون واحد موفق است.
+**وضعیت کنونی (بررسی‌شده)**: چارچوب جاوا (Spring، JAX-RS، Micronaut، Servlet، Spark) را خودکار تشخیص می‌دهد، مسیرها و بدنهٔ متدها را به Python برای FastAPI / RFastAPI تبدیل می‌کند و اسکلت Rust برای Poem / RPoem می‌سازد. از if / for / while / try، دستور switch و عبارت switch با فلش و مجموعه‌ها (collections) پشتیبانی می‌کند. بخش‌های غیرقابل‌ترجمه با TODO(Java_to) علامت می‌خورند و جاوای اصلی به‌صورت توضیح (کامنت) باقی می‌ماند. ۱۷ آزمون واحد موفق است.
 
 **برنامه‌ریزی‌شده (ناتمام؛ به‌صورت خودکار و با همین ترتیب ادامه می‌یابد)**: لامبداهای دارای بلوک، ارجاع به متد، Stream API، کلاس‌های ناشناس، بدنهٔ متدها در سمت Rust (فعلاً فقط return ساده) و آزمایش کامل روی پروژه‌های واقعی مانند Spring PetClinic.
 
@@ -237,12 +237,12 @@ Agora são convertidas as lambdas com corpo em bloco e as chamadas comuns da API
 ## 2026-11-22 現状と完成予定と課題 / Status, plan and issues
 
 ### 日本語
-**現状**: Java(Spring/JAX-RS/Servlet/Spark)を Python(FastAPI/MFastAPI)と Rust(Poem/RPoem)へ変換。ラムダ(式・ブロック)、メソッド参照、Stream API(map/filter/sorted(Comparator)/reduce/collect)、Comparator(comparing/thenComparing/reversed)、Collectors(toList/toSet/joining/toMap/groupingBy と counting・summingInt・mapping)に対応。生成した Python を単体試験で実行して結果を確認(21件成功)。
+**現状**: Java(Spring/JAX-RS/Servlet/Spark)を Python(FastAPI/RFastAPI)と Rust(Poem/RPoem)へ変換。ラムダ(式・ブロック)、メソッド参照、Stream API(map/filter/sorted(Comparator)/reduce/collect)、Comparator(comparing/thenComparing/reversed)、Collectors(toList/toSet/joining/toMap/groupingBy と counting・summingInt・mapping)に対応。生成した Python を単体試験で実行して結果を確認(21件成功)。
 **完成予定**: toMap の重複キー結合、averagingInt、partitioningBy、匿名クラス、Rust 側のメソッド本体(今は単純な return のみ)、Spring PetClinic など実プロジェクトでの通し試験。
 **課題**: 中間結果を list で即時評価するため、無限ストリームや遅延評価に依存するコードは対象外。Rust 側は骨組み中心。実プロジェクトでの検証が未了。
 
 ### English
-**Status**: Converts Java (Spring/JAX-RS/Servlet/Spark) to Python (FastAPI/MFastAPI) and Rust (Poem/RPoem). Supports lambdas (expression and block), method references, the Stream API (map/filter/sorted(Comparator)/reduce/collect), Comparator (comparing/thenComparing/reversed) and Collectors (toList/toSet/joining/toMap/groupingBy with counting, summingInt, mapping). The unit tests run the generated Python and check results (21 tests pass).
+**Status**: Converts Java (Spring/JAX-RS/Servlet/Spark) to Python (FastAPI/RFastAPI) and Rust (Poem/RPoem). Supports lambdas (expression and block), method references, the Stream API (map/filter/sorted(Comparator)/reduce/collect), Comparator (comparing/thenComparing/reversed) and Collectors (toList/toSet/joining/toMap/groupingBy with counting, summingInt, mapping). The unit tests run the generated Python and check results (21 tests pass).
 **Planned**: toMap merge function, averagingInt, partitioningBy, anonymous classes, Rust-side method bodies (currently a simple return only), end-to-end runs on real projects such as Spring PetClinic.
 **Issues**: Intermediate results are evaluated eagerly as lists, so infinite or lazy streams are out of scope. The Rust side is mostly a scaffold. Real-project verification is not done yet.
 
@@ -340,11 +340,11 @@ Agora são convertidas as lambdas com corpo em bloco e as chamadas comuns da API
 
 ### 日本語
 
-現状: Java(2000年頃〜2026年)のフレームワークを自動判定し、FastAPI・MFastAPI・Poem・RPoem のいずれかへ変換する道具。最近は PetClinic 向けに ResponseEntity・HttpHeaders・UriComponentsBuilder・MapStruct の Mapper・親データクラスの継承に対応し、導出クエリをメモリ上のリポジトリで動かせるようにした。残り: Mac・iPhone の実機での確認(ここには実機がありません)。翻訳: AI 翻訳(ja/en 以外)、ネイティブの確認はまだです。
+現状: Java(2000年頃〜2026年)のフレームワークを自動判定し、FastAPI・RFastAPI・Poem・RPoem のいずれかへ変換する道具。最近は PetClinic 向けに ResponseEntity・HttpHeaders・UriComponentsBuilder・MapStruct の Mapper・親データクラスの継承に対応し、導出クエリをメモリ上のリポジトリで動かせるようにした。残り: Mac・iPhone の実機での確認(ここには実機がありません)。翻訳: AI 翻訳(ja/en 以外)、ネイティブの確認はまだです。
 
 ### English
 
-Status: a tool that auto-detects the Java framework (c. 2000 to 2026) and converts to FastAPI, MFastAPI, Poem or RPoem. Recently, for PetClinic, it gained ResponseEntity, HttpHeaders, UriComponentsBuilder, MapStruct mappers and parent data class inheritance, and derived queries now run on an in-memory repository. Open: checks on a real Mac and iPhone (no such devices here). Translations: AI-translated (other than ja/en), not yet checked by native speakers.
+Status: a tool that auto-detects the Java framework (c. 2000 to 2026) and converts to FastAPI, RFastAPI, Poem or RPoem. Recently, for PetClinic, it gained ResponseEntity, HttpHeaders, UriComponentsBuilder, MapStruct mappers and parent data class inheritance, and derived queries now run on an in-memory repository. Open: checks on a real Mac and iPhone (no such devices here). Translations: AI-translated (other than ja/en), not yet checked by native speakers.
 
 ## 2026-11-25 追記: 実装が複数あるときの選び方を試験で固定 / Pinned implementation choice with a test
 
@@ -360,13 +360,13 @@ Status: a tool that auto-detects the Java framework (c. 2000 to 2026) and conver
 
 <!-- directive-20261125-1130 -->
 ## 2026-11-25 指示(11:30 まで確認不要) / Directive (no confirmation until 11:30)
-**日本語**: 2026-11-25 11:30 まで、未了は確認なしで完成まで自動で進める。需要が少ない・必要性が低いと判断される、あるいは1から大規模に作り直す必要があっても、別の方式で済ませず、正面から作り直す。同時に開発する対象: COBOL_to・Java_to・MFastAPI・2MFastAPI(他の言語・フレームワークから MFastAPI 互換へ。Node.js・TypeScript は例外的に選べ、選ばない選択も可能)・RMojo・RPoRea(RPoem と Reaxt の統合)・2RPoRea(他の言語・フレームワークから RPoRea へ)・Reaxt(React+Next.js+Nuxt.js+Nest.js の統合)。1つ変えたら他を確認し、README・CLAUDE・PORTING・POLICY を日英で同じ日に更新する。
-**English**: Until 2026-11-25 11:30, carry unfinished work through to completion automatically without asking. Even if demand looks low or a large from-scratch rewrite is needed, do not substitute another approach; do the real work. Developed together: COBOL_to, Java_to, MFastAPI, 2MFastAPI (converts other languages and frameworks to MFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea (RPoem and Reaxt integrated), 2RPoRea (converts other languages and frameworks to RPoRea) and Reaxt (React + Next.js + Nuxt.js + Nest.js integrated). When one changes, check the others and update README, CLAUDE, PORTING and POLICY in Japanese and English the same day.
+**日本語**: 2026-11-25 11:30 まで、未了は確認なしで完成まで自動で進める。需要が少ない・必要性が低いと判断される、あるいは1から大規模に作り直す必要があっても、別の方式で済ませず、正面から作り直す。同時に開発する対象: COBOL_to・Java_to・RFastAPI・2RFastAPI(他の言語・フレームワークから RFastAPI 互換へ。Node.js・TypeScript は例外的に選べ、選ばない選択も可能)・RMojo・RPoRea(RPoem と Reaxt の統合)・2RPoRea(他の言語・フレームワークから RPoRea へ)・Reaxt(React+Next.js+Nuxt.js+Nest.js の統合)。1つ変えたら他を確認し、README・CLAUDE・PORTING・POLICY を日英で同じ日に更新する。
+**English**: Until 2026-11-25 11:30, carry unfinished work through to completion automatically without asking. Even if demand looks low or a large from-scratch rewrite is needed, do not substitute another approach; do the real work. Developed together: COBOL_to, Java_to, RFastAPI, 2RFastAPI (converts other languages and frameworks to RFastAPI-compatible code; Node.js and TypeScript are an optional exception and choosing neither is allowed), RMojo, RPoRea (RPoem and Reaxt integrated), 2RPoRea (converts other languages and frameworks to RPoRea) and Reaxt (React + Next.js + Nuxt.js + Nest.js integrated). When one changes, check the others and update README, CLAUDE, PORTING and POLICY in Japanese and English the same day.
 
 <!-- directive-20261125-mojo -->
-## 2026-11-25 追記: MFastAPI は Mojo から使えること / Addendum: MFastAPI must be usable from Mojo
-**日本語**: MFastAPI は **Mojo から使用できる仕様**を保つ(Python 構文・Rust 実装・Mojo 対応、Windows では RMojo の `compat/wsl-bridge` 経由で WSL 上の Mojo を使う)。2MFastAPI の変換結果も Mojo から使えること。現状: `mojo/` は参照実装で、段階B・Cのサーバーは実験的。Mojo からの呼び出しの実機確認は、確認済みの範囲だけを「確認済み」と書く。11:30 まで確認なしで自動で進める。
-**English**: MFastAPI keeps the **specification of being usable from Mojo** (Python syntax, Rust core, Mojo support; on Windows the real Mojo in WSL is driven through RMojo's `compat/wsl-bridge`). Output of 2MFastAPI must be usable from Mojo too. Current state: `mojo/` is a reference implementation and its stage B/C servers are experimental. Only what was actually run is called "verified". Continue automatically without asking until 11:30.
+## 2026-11-25 追記: RFastAPI は Mojo から使えること / Addendum: RFastAPI must be usable from Mojo
+**日本語**: RFastAPI は **Mojo から使用できる仕様**を保つ(Python 構文・Rust 実装・Mojo 対応、Windows では RMojo の `compat/wsl-bridge` 経由で WSL 上の Mojo を使う)。2RFastAPI の変換結果も Mojo から使えること。現状: `mojo/` は参照実装で、段階B・Cのサーバーは実験的。Mojo からの呼び出しの実機確認は、確認済みの範囲だけを「確認済み」と書く。11:30 まで確認なしで自動で進める。
+**English**: RFastAPI keeps the **specification of being usable from Mojo** (Python syntax, Rust core, Mojo support; on Windows the real Mojo in WSL is driven through RMojo's `compat/wsl-bridge`). Output of 2RFastAPI must be usable from Mojo too. Current state: `mojo/` is a reference implementation and its stage B/C servers are experimental. Only what was actually run is called "verified". Continue automatically without asking until 11:30.
 
 ## Versionless API の方針 / Versionless API policy (2026-11-25)
 **日本語**: このリポジトリのAPIは **Versionless**(URL・パッケージ名に `v1` 等を付けず、互換性を壊さず足すだけで進化させる)。欄は足すだけ・足す欄は省略可能・知らない欄は無視・名前変更は新名を足して旧を非推奨に(期限は既定で6か月以上、使用0を確認してから削除)・enumは未知の値を許容・安全上の緊急修正は例外。既存の `.v1` は呼び出し側を壊さないよう当面残し、版なしの別名を追加して段階的に畳む。詳細・出典は [`runo/API-POLICY.md`](https://github.com/aon-co-jp/runo/blob/main/API-POLICY.md) 末尾。適用はこれから順に行う。
