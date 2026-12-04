@@ -13,10 +13,10 @@ jobs:
   test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo test --locked
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with: { python-version: "3.12" }
       - name: End-to-end (convert samples to FastAPI and run them)
         run: |
@@ -36,7 +36,7 @@ jobs:
           - { runner: windows-11-arm, arch: arm64, target: aarch64-pc-windows-msvc }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "${{ matrix.target }}" }
       - run: cargo build --release --locked --target ${{ matrix.target }}
@@ -56,7 +56,7 @@ jobs:
           if (-not (Test-Path "$env:RUNNER_TEMP\out\main.py")) { throw "conversion failed" }
           Start-Process "$d\unins000.exe" -ArgumentList "/VERYSILENT" -Wait
           if (Test-Path $d) { throw "uninstall left files" }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "win-${{ matrix.arch }}", path: dist/*.exe }
 
   linux:
@@ -70,7 +70,7 @@ jobs:
           - { runner: ubuntu-24.04-arm, arch: arm64 }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - run: cargo build --release --locked
       - name: Package
@@ -85,7 +85,7 @@ jobs:
           test -f "$RUNNER_TEMP/out/src/main.rs"
           sudo dpkg -r java-to
           hash -r; test ! -e /usr/bin/java_to
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "linux-${{ matrix.arch }}", path: "dist/*" }
 
   macos:
@@ -99,7 +99,7 @@ jobs:
           - { runner: macos-15-intel, arch: x64, target: x86_64-apple-darwin }
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "${{ matrix.target }}" }
       - run: cargo build --release --locked --target ${{ matrix.target }}
@@ -112,7 +112,7 @@ jobs:
           sudo installer -pkg dist/*.pkg -target /
           /usr/local/bin/java_to convert tests/samples/spring --target rpoem --out "$RUNNER_TEMP/out"
           test -f "$RUNNER_TEMP/out/src/main.rs"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: "macos-${{ matrix.arch }}", path: dist/*.pkg }
 
   publish:
@@ -120,7 +120,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { path: out, merge-multiple: true }
       - name: SHA-256 and Release
         env: { GH_TOKEN: "${{ github.token }}" }
